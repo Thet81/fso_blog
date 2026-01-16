@@ -6,4 +6,12 @@ const getAll = () => {
   return request.then(response => response.data)
 }
 
-export default { getAll }
+const createBlog = async(object)=> {
+  const request = await axios.post(baseUrl,object)
+  return request.data
+}
+
+export default { 
+  getAll,
+  createBlog,
+ }
