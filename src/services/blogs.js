@@ -11,6 +11,11 @@ const createBlog = async(object)=> {
   return request.data
 }
 
+const updateLike = async(object)=> {
+  const request = await axios.put(baseUrl, object)
+  return request.data
+}
+
 export default { 
   getAll,
   createBlog,

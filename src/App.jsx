@@ -49,6 +49,11 @@ const App = () => {
     setUser(null)
   }
 
+  const handleLikeChange = async (id,object)=> {
+   const updatedBlog = await blogService.updateLike(id,object)
+  
+  }
+
   const onSubmit = async (newBlog)=> {
     const cratedBlog = await blogService.createBlog(newBlog)
     setBlog(createBlog)
@@ -74,12 +79,14 @@ const App = () => {
       {error}*/}
       { user ? user.name + ' logged in ' : ''}
       <button onClick={handleLogout}>Logout</button>
-      <BlogForm
-        createBlog = {onSubmit}
-      />
+      <Togglable buttonLabel="create blog">
+        <BlogForm
+          createBlog = {onSubmit}
+        />
+      </Togglable>
       <h2>blogs</h2>
       {blogs.map(blog =>
-        <Blog key={blog.id} blog={blog} />
+        <Blog key={blog.id} blog={blog} changeLike = {handleLikeChange} />
       )}
     </div>
   )
